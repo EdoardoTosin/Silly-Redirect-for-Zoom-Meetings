@@ -2,7 +2,7 @@
 
 const fs       = require('fs');
 const path     = require('path');
-const archiver = require('archiver');
+const { ZipArchive } = require('archiver');
 const { runMain } = require('./lib/cli.js');
 
 const { build, version, resolveTargets } = require('./build.js');
@@ -13,9 +13,10 @@ const PROJECT_NAME = 'silly-redirect-for-zoom-meetings';
 function zipDir(sourceDir, destFile) {
   return new Promise((resolve, reject) => {
     const output  = fs.createWriteStream(destFile);
-    const archive = archiver('zip', { zlib: { level: 9 } });
+    const archive = new ZipArchive({ zlib: { level: 9 } });
 
     output.on('close', resolve);
+    output.on('error', reject);
     archive.on('error', reject);
 
     archive.pipe(output);
