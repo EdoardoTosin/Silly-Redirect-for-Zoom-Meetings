@@ -42,6 +42,6 @@
     "archiver": {
       "readdir-glob": "^4.0.0"
     },
-    "minimatch": "11.0.11"
+    "minimatch": "^11.0.11"
   }
 }
